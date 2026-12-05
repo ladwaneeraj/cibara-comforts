@@ -26,7 +26,7 @@ const HERO_SIZES = '100vw'
  */
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-forest-2">
+    <section className="relative isolate flex min-h-[86svh] flex-col justify-end overflow-hidden bg-forest-2 sm:min-h-[100svh]">
       <PicturePreload id={HERO_IMAGE} sizes={HERO_SIZES} />
 
       <div className="absolute inset-0 -z-10">
@@ -37,7 +37,7 @@ export function Hero() {
           priority
           className="h-full w-full"
           imgClassName="ken-burns"
-          focal="52% 78%"
+          focal="66% 52%"
         />
         {/* Three-stop scrim.
             A single overlay either washes out the photograph or leaves the
@@ -58,7 +58,7 @@ export function Hero() {
         />
       </div>
 
-      <div className="container-page relative pt-32 pb-10 lg:pb-14">
+      <div className="container-page relative pt-20 pb-8 sm:pt-32 sm:pb-10 lg:pb-14">
         <div className="max-w-3xl">
           <p className="eyebrow text-brass-2">
             <span aria-hidden className="h-px w-6 bg-current opacity-70" />
