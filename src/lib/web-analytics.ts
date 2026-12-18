@@ -18,6 +18,7 @@
  */
 
 import { API_BASE } from '@/lib/booking-api'
+import { webSource } from '@/lib/web-source'
 
 const MAX = 120
 
@@ -108,6 +109,7 @@ export function sendWebEvent(type: string, params: { page?: string; room?: strin
     country: geo.country,
     city: geo.city,
     ref: referrer(),
+    source: webSource(),
   }
   try {
     void fetch(`${API_BASE}/web/event`, {
