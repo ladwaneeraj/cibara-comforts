@@ -12,6 +12,8 @@
  * turn every call into a request to the website's own origin.
  */
 
+import { webSource } from '@/lib/web-source'
+
 function base(value: string | undefined): string {
   return value ? value.replace(/\/+$/, '') : ''
 }
@@ -164,7 +166,8 @@ export const bookingApi = {
   availability: (stay: Stay, signal?: AbortSignal) =>
     request<Availability>('/web/availability', isAvailability, { body: stay, signal }),
   hold: (stay: Stay, guest: Guest) =>
-    request<Hold>('/web/hold', isHold, { body: { ...stay, ...guest } }),
+    // `source` lets the ERP attribute this booking's revenue to ads (see web-source.ts).
+    request<Hold>('/web/hold', isHold, { body: { ...stay, ...guest, source: webSource() } }),
   order: (bookingId: string) =>
     request<RazorpayOrder>('/web/order', isOrder, { body: { booking_id: bookingId } }),
 }
